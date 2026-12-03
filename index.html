@@ -47,10 +47,10 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;
  font-size:18.9px;line-height:1.42;-webkit-font-smoothing:antialiased;overflow-x:auto}
-.sheet{width:1772px;margin:0 auto;padding:26px 54px 22px}
+.sheet{width:1772px;margin:0 auto;padding:20px 44px 16px}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 
-.top{position:relative;padding-bottom:13px;border-bottom:2.5px solid var(--ink);margin-bottom:16px;text-align:center}
+.top{position:relative;padding-bottom:10px;border-bottom:2.5px solid var(--ink);margin-bottom:11px;text-align:center}
 .top::before{content:"";position:absolute;inset:-20px -30px 8px -30px;z-index:0;
  background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:20px 20px;
  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 88%);
@@ -93,7 +93,7 @@ h1{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 118;font-weig
 .ly p i{font-style:normal;font-weight:600;color:var(--ink)}
 
 /* ---- box rows ---- */
-.bx{border:1px solid var(--line2);background:var(--card2);padding:8px 10px;display:flex;
+.bx{border:1px solid var(--line2);background:var(--card2);padding:6px 8px;display:flex;
  flex-direction:column;justify-content:center;gap:2px;text-align:center}
 .bx .n{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 106;font-weight:700;
  font-size:17.55px;color:var(--ink);line-height:1.18}
@@ -103,18 +103,18 @@ h1{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 118;font-weig
 .sch.r{border-color:var(--redln);border-top:2.5px solid var(--red)}
 .sch.a{border-color:var(--ambln);border-top:2.5px solid var(--amb)}
 .sch.g{border-color:var(--grnln);border-top:2.5px solid var(--grn)}
-.ticks{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;height:15px}
-.ticks i{display:block;justify-self:center;width:0;border-left:1.1px solid var(--line2);height:15px}
+.ticks{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;height:10px}
+.ticks i{display:block;justify-self:center;width:0;border-left:1.1px solid var(--line2);height:10px}
 
 /* ---- application cards ---- */
-.app{background:var(--card);text-align:left;padding:9px 10px;gap:0;justify-content:flex-start}
+.app{background:var(--card);text-align:left;padding:7px 8px;gap:0;justify-content:flex-start}
 .app.r{border-color:var(--redln)} .app.a{border-color:var(--ambln)} .app.g{border-color:var(--grnln)}
-.apph{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.apph{display:flex;align-items:center;gap:5px;margin-bottom:4px}
 .ic{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;
  stroke-linecap:round;stroke-linejoin:round}
 .app.r .ic{color:var(--redink)} .app.g .ic{color:var(--grnink)} .app.a .ic{color:var(--ambink)}
 .apph .n{font-size:16.74px;text-align:left;line-height:1.15}
-.app ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.app ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
 .app li{font-size:14.72px;color:var(--ink2);line-height:1.32;padding-left:8px;position:relative}
 .app li::before{content:"";position:absolute;left:0;top:6px;width:3px;height:3px;background:var(--line2)}
 .app li b{color:var(--ink);font-weight:600}
@@ -136,16 +136,16 @@ h1{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 118;font-weig
 .cite span b{font-weight:600;color:var(--ink)}
 
 /* ---- migration table ---- */
-.sec2{margin-top:20px;padding-top:16px;border-top:2.5px solid var(--ink)}
+.sec2{margin-top:13px;padding-top:11px;border-top:2.5px solid var(--ink)}
 .h2{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 114;font-weight:700;font-size:31.05px;
  margin:0 0 2px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
 .h2 .ic{width:20px;height:20px;color:var(--ink)}
 .sub2{font-size:18.23px;color:var(--ink2);margin:0 0 11px}
 table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line)}
 th{font-family:"IBM Plex Mono",monospace;font-size:12.96px;font-weight:600;letter-spacing:.13em;
- text-transform:uppercase;color:var(--ink3);text-align:left;padding:9px 13px;background:var(--card2);
+ text-transform:uppercase;color:var(--ink3);text-align:left;padding:7px 11px;background:var(--card2);
  border-bottom:1.5px solid var(--rule);white-space:nowrap}
-td{padding:9px 13px;border-bottom:1px solid var(--line);font-size:16.61px;line-height:1.4;
+td{padding:7px 11px;border-bottom:1px solid var(--line);font-size:16.61px;line-height:1.4;
  color:var(--ink2);vertical-align:top}
 tr:last-child td{border-bottom:none}
 td b{color:var(--ink);font-weight:600}
@@ -157,7 +157,7 @@ td .mono{font-size:15.66px}
 .t-g{color:var(--grnink);background:var(--grnbg);border-color:var(--grnln)}
 
 /* ---- foot ---- */
-.foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);display:grid;
+.foot{margin-top:11px;padding-top:9px;border-top:1px solid var(--rule);display:grid;
  grid-template-columns:1fr 260px;gap:30px;align-items:start}
 .lgbox{border:1px solid var(--line);background:var(--card);padding:10px 14px}
 .lgt{font-family:"IBM Plex Mono",monospace;font-size:12.96px;font-weight:600;letter-spacing:.14em;
@@ -186,7 +186,7 @@ td .mono{font-size:15.66px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---- arrow band with the AI note sitting between the two fans ---- */
-.abwrap{position:relative;width:1512px;height:120px}
+.abwrap{position:relative;width:1512px;height:104px}
 .abwrap svg{position:absolute;left:0;top:0}
 .ainote{position:absolute;left:430px;top:8px;width:578px;
  border:1.6px dashed var(--rule);background:var(--card);padding:9px 13px 10px}
@@ -210,10 +210,10 @@ td .mono{font-size:15.66px}
 .bx.k-o .n{color:var(--orgink)} .bx.k-a .n{color:var(--ambink)} .bx.k-g .n{color:var(--grnink)}
 
 /* ---- legend block, sits above the migration plan ---- */
-.lgwrap{margin-top:18px;border:1px solid var(--line);background:var(--card);padding:12px 16px 13px}
+.lgwrap{margin-top:12px;border:1px solid var(--line);background:var(--card);padding:10px 13px 10px}
 .lgt{font-family:"IBM Plex Mono",monospace;font-size:12.96px;font-weight:600;letter-spacing:.14em;
  text-transform:uppercase;color:var(--ink3);margin-bottom:9px}
-.lgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 22px}
+.lgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px 18px}
 .lgi{display:flex;gap:9px;align-items:flex-start;font-size:15.53px;color:var(--ink2);line-height:1.38}
 .lgi .sw{width:16px;height:16px;border:1.5px solid;flex:none;margin-top:1px}
 .lgi b{display:block;color:var(--ink);font-weight:600;font-size:15.93px;margin-bottom:1px}
@@ -230,7 +230,7 @@ td .mono{font-size:15.66px}
 
 /* ---- chain migration table ---- */
 .mig td.chain{vertical-align:top;background:var(--card2);border-right:1.5px solid var(--rule);
- padding:11px 13px;width:9%}
+ padding:9px 11px;width:9%}
 .mig td.chain .cn{display:block;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 108;
  font-weight:700;font-size:18.9px;color:var(--ink);margin-top:5px;line-height:1.15}
 .mig td.chain .cnote{display:block;font-family:"IBM Plex Mono",monospace;font-size:12.96px;
@@ -244,18 +244,18 @@ td .mono{font-size:15.66px}
 
 
 /* ---- two attack shells, side by side, same card format inside each ---- */
-.shells{grid-column:span 9;display:grid;grid-template-columns:997px 507px;gap:8px}
-.shell{border:1.8px solid var(--rule);background:var(--card2);padding:10px 12px 12px;
- display:flex;flex-direction:column;gap:8px}
+.shells{grid-column:span 9;display:grid;grid-template-columns:752px 752px;gap:8px}
+.shell{border:1.8px solid var(--rule);background:var(--card2);padding:8px 10px 10px;
+ display:flex;flex-direction:column;gap:6px}
 .shell.cl{border-style:dashed}
 .sh-h{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
 .sh-h b{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 112;font-weight:700;
  font-size:20.93px;color:var(--ink)}
 .sh-h span{font-size:15.39px;color:var(--ink2);line-height:1.3}
-.cards{display:grid;gap:8px;flex:1}
-.cards.q3{grid-template-columns:2fr 1.35fr 1.35fr}
+.cards{display:grid;gap:6px}
+.cards.q3{grid-template-columns:1fr 1fr 1fr}
 .cards.c3{grid-template-columns:1fr 1fr 1fr}
-.card{border:1.8px solid;background:var(--card);padding:8px 9px 9px;display:flex;
+.card{border:1.8px solid;background:var(--card);padding:7px 8px 8px;display:flex;
  flex-direction:column;gap:0;text-align:center;justify-content:flex-start}
 .card .nm{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 106;font-weight:700;
  font-size:19.58px;line-height:1.12}
@@ -286,28 +286,28 @@ td .mono{font-size:15.66px}
 <div class="shells">
 <div class="shell"><div class="sh-h"><b>Quantum attacks</b><span>Run only on a quantum computer. None large enough exists.</span></div><div class="cards q3">
 <div class="card k-red"><span class="nm">Shor&#8217;s Algorithm</span><span class="yr">1994</span><span class="cx">Polynomial</span><span class="vd">Breaks them outright</span></div>
-<div class="card k-amb"><span class="nm">Anthropic&#8217;s New Algorithm</span><span class="yr">Nov 2026 &#183; AI-found</span><span class="cx">Quasi-polynomial</span><span class="vd">Theoretical only &mdash; costs more than the best classical attacks</span></div>
+<div class="card k-amb"><span class="nm">Anthropic&#8217;s New Algorithm</span><span class="yr">Nov 2026 &#183; AI-found</span><span class="cx">Quasi-polynomial</span><span class="vd">Costs more than the best classical attacks</span></div>
 <div class="card k-grn"><span class="nm">Grover&#8217;s Algorithm</span><span class="yr">1996</span><span class="cx">Quadratic</span><span class="vd">Weakens, breaks nothing</span></div>
 </div></div>
 <div class="shell cl"><div class="sh-h"><b>Classical attacks</b><span>No quantum computer. Run on ordinary CPUs and GPUs.</span></div><div class="cards c3">
-<div class="card k-org"><span class="nm">OpenAI, ETH refutation</span><span class="yr">Oct 2026 &#183; AI-found</span><span class="cx">Enabler</span><span class="vd">Supplies the counting engine, not an attack itself</span></div>
+<div class="card k-org"><span class="nm">OpenAI, ETH refutation</span><span class="yr">Oct 2026 &#183; AI-found</span><span class="cx">Enabler</span><span class="vd">Supplies the counting engine, not an attack</span></div>
 <div class="card k-org"><span class="nm">Kaarelson &#183; Akshima<br>Liu-Zhang-Ren</span><span class="yr">Oct&#8211;Nov 2026 &#183; AI-found</span><span class="cx">Subexponential</span><span class="vd">Crossover far beyond any curve in use</span></div>
 <div class="card k-gry"><span class="nm">Undisclosed <b>?</b></span><span class="yr">2 Dec 2026 &#183; cited by NSA</span><span class="cx">Unknown</span><span class="vd">Contents never published</span></div>
 </div></div>
 </div>
 </div></div>
-<div class="bandrow"><div></div><div class="abwrap"><svg class="band" width="1512" height="120" viewBox="0 0 1512 120" aria-hidden="true"><defs>
+<div class="bandrow"><div></div><div class="abwrap"><svg class="band" width="1512" height="104" viewBox="0 0 1512 104" aria-hidden="true"><defs>
 <marker id="m-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="hd hd-q"/></marker>
 <marker id="m-cl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="hd hd-cl"/></marker>
 </defs>
-<path d="M 80.4 0 L 80.4 116" class="ln ln-q" marker-end="url(#m-q)"/>
-<path d="M 250.0 0 L 250.0 116" class="ln ln-q" marker-end="url(#m-q)"/>
-<path d="M 1255.0 0 L 1255.0 12 L 600.0 12 L 600.0 116" class="ln ln-cl" marker-end="url(#m-cl)"/>
-<path d="M 550.0 0 L 550.0 36 L 924.9 36 L 924.9 116" class="ln ln-q" marker-end="url(#m-q)"/>
-<path d="M 960.0 0 L 960.0 60 L 1093.8 60 L 1093.8 116" class="ln ln-q" marker-end="url(#m-q)"/>
-<path d="M 960.0 0 L 960.0 60 L 1262.7 60 L 1262.7 116" class="ln ln-q" marker-end="url(#m-q)"/>
-<path d="M 960.0 0 L 960.0 60 L 1431.6 60 L 1431.6 116" class="ln ln-q" marker-end="url(#m-q)"/>
-<text x="613.0" y="28" class="lb lb-cl" text-anchor="start">no quantum computer needed</text>
+<path d="M 80.4 0 L 80.4 100" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 200.0 0 L 200.0 100" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 1136.0 0 L 1136.0 6 L 600.0 6 L 600.0 100" class="ln ln-cl" marker-end="url(#m-cl)"/>
+<path d="M 622.0 0 L 622.0 14 L 1093.8 14 L 1093.8 100" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 622.0 0 L 622.0 14 L 1262.7 14 L 1262.7 100" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 622.0 0 L 622.0 14 L 1431.6 14 L 1431.6 100" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 376.0 0 L 376.0 38 L 924.9 38 L 924.9 100" class="ln ln-q" marker-end="url(#m-q)"/>
+<text x="613.0" y="21" class="lb lb-cl" text-anchor="start">no quantum computer needed</text>
 </svg></div></div>
 <div class="row"><div class="rl">Math problem<br>(hardness<br>assumption)</div><div class="cells">
 <div class="bx math k-a" style="grid-column:span 1"><span class="n">Integer factoring</span><span class="p">N = p &#215; q</span></div>
