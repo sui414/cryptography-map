@@ -186,7 +186,7 @@ td .mono{font-size:11.6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---- arrow band with the AI note sitting between the two fans ---- */
-.abwrap{position:relative;width:1512px;height:96px}
+.abwrap{position:relative;width:1512px;height:152px}
 .abwrap svg{position:absolute;left:0;top:0}
 .ainote{position:absolute;left:430px;top:8px;width:578px;
  border:1.6px dashed var(--rule);background:var(--card);padding:9px 13px 10px}
@@ -241,28 +241,39 @@ td .mono{font-size:11.6px}
 .tnote i{font-style:italic}
 .h2 .bic+.bic{margin-left:-4px}
 
-/* ---- two attack boxes: quantum and classical ---- */
-.atk2{grid-column:span 9;display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.abox{border:1.6px solid var(--rule);background:var(--card2);padding:11px 14px 12px;
- display:flex;flex-direction:column;gap:8px}
-.abox.cl{border-style:dashed}
-.ahd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.ahd b{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 112;font-weight:700;
+
+/* ---- quantum attacks: three algorithms, each above the columns it reaches ---- */
+.qhead{grid-column:span 9;display:flex;align-items:baseline;gap:11px;margin-bottom:-2px}
+.qhead b{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 112;font-weight:700;
  font-size:16px;color:var(--ink)}
-.ahd span{font-size:12.4px;color:var(--ink2)}
-.aitem{background:var(--card);border:1px solid var(--line2);padding:7px 10px;
- display:grid;grid-template-columns:30px 1fr;gap:9px;align-items:start}
-.abox.cl .aitem{border-style:dashed}
-.tagai,.tagq{font-family:"IBM Plex Mono",monospace;font-size:8.4px;font-weight:600;letter-spacing:.07em;
+.qhead span{font-size:12.4px;color:var(--ink2)}
+.qbox{border:1.8px solid;background:var(--card);padding:10px 13px 11px;display:flex;
+ flex-direction:column;gap:1px;text-align:center}
+.qbox .nm{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 108;font-weight:700;
+ font-size:17px;line-height:1.1}
+.qbox .yr{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--ink3);letter-spacing:.06em;margin-top:2px}
+.qbox .cx{font-family:"Archivo",sans-serif;font-weight:700;font-size:13.5px;margin-top:7px;line-height:1.15}
+.qbox .vd{font-size:11.6px;color:var(--ink2);line-height:1.3;margin-top:2px}
+.q-red{border-color:var(--red)} .q-red .nm,.q-red .cx{color:var(--red)}
+.q-amb{border-color:var(--amb)} .q-amb .nm,.q-amb .cx{color:var(--ambink)}
+.q-grn{border-color:var(--grn)} .q-grn .nm,.q-grn .cx{color:var(--grnink)}
+
+/* ---- classical attacks: a box inside the arrow band, sitting over the curve column ---- */
+.clbox{position:absolute;left:300px;top:4px;width:550px;
+ border:1.8px dashed var(--rule);background:var(--card);padding:9px 13px 10px}
+.clbox .ch{display:flex;align-items:baseline;gap:9px;margin-bottom:5px;flex-wrap:wrap}
+.clbox .ch b{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 110;font-weight:700;
+ font-size:14.5px;color:var(--ink)}
+.clbox .ch span{font-size:11.4px;color:var(--ink2)}
+.clrow{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start;margin-top:4px}
+.clrow .tg{font-family:"IBM Plex Mono",monospace;font-size:8.2px;font-weight:600;letter-spacing:.06em;
  text-align:center;padding:2px 0;border:1px solid;border-radius:2px;margin-top:1px}
-.tagai{color:var(--orgink);background:var(--orgbg);border-color:var(--orgln)}
-.tagq{color:var(--ink3);background:var(--card2);border-color:var(--line2)}
-.aitem .nm{font-weight:600;font-size:12.6px;color:var(--ink);line-height:1.2;display:block}
-.aitem .ds{font-size:11.3px;color:var(--ink2);line-height:1.35;display:block;margin-top:2px}
-.aitem .tg{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--ink3);
- line-height:1.3;display:block;margin-top:3px;letter-spacing:.03em}
-.ln-cl{stroke:var(--rule);stroke-width:1.5;stroke-dasharray:5 4} .hd-cl{fill:var(--rule)}
-.lb-cl{fill:var(--ink3)}
+.tg.ai{color:var(--orgink);background:var(--orgbg);border-color:var(--orgln)}
+.tg.un{color:var(--ink3);background:var(--card2);border-color:var(--line2)}
+.clrow .tx{font-size:11.3px;color:var(--ink2);line-height:1.32}
+.clrow .tx b{color:var(--ink);font-weight:600}
+.ln-cl{stroke:var(--rule);stroke-width:1.8;stroke-dasharray:5 4} .hd-cl{fill:var(--rule)}
+.ln-q{stroke:var(--line2);stroke-width:1.8} .hd-q{fill:var(--line2)}
 </style>
 <div class="sheet">
 <div class="top">
@@ -271,34 +282,25 @@ td .mono{font-size:11.6px}
 <p class="sub">Which schemes the latest attacks actually reach &mdash; mathematical foundations, real-world applications, quantum threats and migration paths.</p>
 </div>
 <div class="row"><div class="rl">Attacks</div><div class="cells">
-<div class="atk2">
-<div class="abox">
-<div class="ahd"><b>Quantum attacks</b><span>Run only on a quantum computer. None large enough exists &mdash; today&#8217;s machines have a few thousand noisy qubits and effectively zero error-corrected ones.</span></div>
-<div class="aitem"><div class="tagq">QC</div><div><span class="nm">Shor&#8217;s algorithm &#183; 1994</span><span class="ds">Solves integer factoring and discrete logarithm in polynomial time.</span><span class="tg">&#8594; integer factoring, elliptic-curve discrete log</span></div></div>
-<div class="aitem"><div class="tagq">QC</div><div><span class="nm">Grover&#8217;s algorithm &#183; 1996</span><span class="ds">Quadratic speedup for brute-force search. Reduces security from 2&#8319; to 2&#8319;&#7433;&#178;.</span><span class="tg">&#8594; symmetric key search, hash preimage &#183; breaks nothing</span></div></div>
-<div class="aitem"><div class="tagai">AI</div><div><span class="nm">Anthropic quasi-polynomial &#183; Nov 2026</span><span class="ds">Quantum, quasi-polynomial attack on module lattices. Costs <b>more</b> than the best classical attacks at deployed parameters, so a quantum computer would not even help.</span><span class="tg">&#8594; lattice problems (Ring- / Module-LWE)</span></div></div>
-</div>
-<div class="abox cl">
-<div class="ahd"><b>Classical attacks</b><span>No quantum computer needed. These run on ordinary CPUs and GPUs, which is why they have no hardware gate at all.</span></div>
-<div class="aitem"><div class="tagai">AI</div><div><span class="nm">OpenAI, ETH refutation &#183; Oct 2026</span><span class="ds">Not an attack itself. Supplies the Boolean tensor counting engine the elliptic-curve papers below build on.</span><span class="tg">&#8594; enables the line underneath</span></div></div>
-<div class="aitem"><div class="tagai">AI</div><div><span class="nm">Kaarelson &#183; Akshima &#183; Liu-Zhang-Ren &#183; Oct&#8211;Nov 2026</span><span class="ds">Subexponential classical algorithms for the elliptic-curve discrete log, Lean-verified. <b>Their own authors state the crossover is far beyond any curve in use.</b></span><span class="tg">&#8594; elliptic-curve discrete log</span></div></div>
-<div class="aitem"><div class="tagq">?</div><div><span class="nm">Undisclosed, referenced by NSA &#183; 2 Dec 2026</span><span class="ds">&#8220;Discoveries that impact the security of some cryptographic systems currently in use.&#8221; Contents never published. Inferred classical, because the advisory cites no quantum-hardware progress. Cloudflare&#8217;s CEO extends it to RSA; the advisory does not.</span><span class="tg">&#8594; inferred: 256-bit elliptic curves</span></div></div>
-</div>
-</div>
+<div class="qhead"><b>Quantum attacks</b><span>Run only on a quantum computer. None large enough exists &mdash; today&#8217;s machines have a few thousand noisy qubits and effectively zero error-corrected ones.</span></div>
+<div class="qbox q-red" style="grid-column:span 4"><span class="nm">Shor&#8217;s Algorithm</span><span class="yr">1994</span><span class="cx">Polynomial</span><span class="vd">Breaks them outright</span></div>
+<div class="qbox q-amb" style="grid-column:span 2"><span class="nm">Anthropic&#8217;s New Algorithm</span><span class="yr">Nov 2026 &#183; AI-found</span><span class="cx">Quasi-polynomial</span><span class="vd">Theoretical only &mdash; costs more than the best classical attacks</span></div>
+<div class="qbox q-grn" style="grid-column:span 3"><span class="nm">Grover&#8217;s Algorithm</span><span class="yr">1996</span><span class="cx">Quadratic</span><span class="vd">Weakens, breaks nothing</span></div>
 </div></div>
-<div class="bandrow"><div></div><div class="abwrap"><svg class="band" width="1512" height="96" viewBox="0 0 1512 96" aria-hidden="true"><defs>
-<marker id="m-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="hd hd-q"/></marker>
-<marker id="m-cl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="hd hd-cl"/></marker>
+<div class="bandrow"><div></div><div class="abwrap"><svg class="band" width="1512" height="152" viewBox="0 0 1512 152" aria-hidden="true"><defs>
+<marker id="m-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="hd hd-q"/></marker>
+<marker id="m-cl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="hd hd-cl"/></marker>
 </defs>
-<path d="M 80.4 0 L 80.4 92" class="ln ln-q" marker-end="url(#m-q)"/>
-<path d="M 330.0 0 L 330.0 92" class="ln ln-q" marker-end="url(#m-q)"/>
-<path d="M 640.0 0 L 640.0 40 L 924.9 40 L 924.9 92" class="ln ln-q" marker-end="url(#m-q)"/>
-<path d="M 640.0 0 L 640.0 40 L 1093.8 40 L 1093.8 92" class="ln ln-q" marker-end="url(#m-q)"/>
-<path d="M 640.0 0 L 640.0 40 L 1262.7 40 L 1262.7 92" class="ln ln-q" marker-end="url(#m-q)"/>
-<path d="M 640.0 0 L 640.0 40 L 1431.6 40 L 1431.6 92" class="ln ln-q" marker-end="url(#m-q)"/>
-<path d="M 1040.0 0 L 1040.0 14 L 560.0 14 L 560.0 92" class="ln ln-cl" marker-end="url(#m-cl)"/>
-<text x="546.0" y="32" class="lb lb-cl" text-anchor="end">no quantum computer needed</text>
-</svg></div></div>
+<path d="M 80.4 0 L 80.4 148" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 250.0 0 L 250.0 148" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 924.9 0 L 924.9 148" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 1093.8 0 L 1093.8 148" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 1262.7 0 L 1262.7 148" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 1431.6 0 L 1431.6 148" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 600.0 118 L 600.0 148" class="ln ln-cl" marker-end="url(#m-cl)"/>
+</svg>
+<div class="clbox"><div class="ch"><b>Classical attacks</b><span>No quantum computer needed &mdash; these run on ordinary CPUs and GPUs.</span></div><div class="clrow"><span class="tg ai">AI</span><span class="tx"><b>OpenAI, ETH refutation</b> &#183; Oct 2026 &mdash; supplies the counting engine, not an attack itself</span></div><div class="clrow"><span class="tg ai">AI</span><span class="tx"><b>Kaarelson &#183; Akshima &#183; Liu-Zhang-Ren</b> &mdash; subexponential, crossover far beyond any curve in use</span></div><div class="clrow"><span class="tg un">?</span><span class="tx"><b>Undisclosed, cited by NSA</b> &#183; 2 Dec 2026 &mdash; contents never published</span></div></div>
+</div></div>
 <div class="row"><div class="rl">Math problem<br>(hardness<br>assumption)</div><div class="cells">
 <div class="bx math k-a" style="grid-column:span 1"><span class="n">Integer factoring</span><span class="p">N = p &#215; q</span></div>
 <div class="bx math k-o" style="grid-column:span 4"><span class="n">Elliptic-curve discrete logarithm</span><span class="p">find d from Q = d&#183;G</span></div>
