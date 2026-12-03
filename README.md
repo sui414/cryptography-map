@@ -1,4 +1,4 @@
-# The Cryptography Update Map
+# The Cryptography Migration Map
 
 Which schemes the latest attacks actually reach — mathematical foundations, real-world
 applications, quantum threats and migration paths.
