@@ -3,7 +3,7 @@
 Which schemes the latest attacks actually reach — mathematical foundations, real-world
 applications, quantum threats and migration paths.
 
-**Live:** https://sui414.github.io/cryptography-map/
+**Live:** https://sui414.github.io/cryptography-migration-map/
 
 Updated 3 December 2026. Every claim on the map is labelled with its source.
 
