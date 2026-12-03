@@ -1,0 +1,330 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Which schemes the latest attacks actually reach - mathematical foundations, real-world applications, quantum threats and migration paths. Updated 3 December 2026.">
+<meta property="og:title" content="The Cryptography Update Map">
+<meta property="og:description" content="Which schemes the latest attacks actually reach - math foundations, real-world use cases, and the Ethereum migration plan. Every claim labelled with its source.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@sui414">
+<meta name="twitter:title" content="The Cryptography Update Map">
+<meta name="twitter:description" content="Which schemes the latest attacks actually reach. Updated 3 December 2026.">
+<meta name="twitter:image" content="preview.png">
+<title>The Cryptography Update Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+ --bg:#EEF1F2; --card:#FFFFFF; --card2:#F5F8F9; --card3:#E6ECEE;
+ --line:#CBD4D8; --line2:#9CABB2; --rule:#8A9BA3;
+ --ink:#0E161B; --ink2:#43545D; --ink3:#6A7C85;
+ --red:#A1301B; --redbg:#FBEBE7; --redln:#DDB0A4; --redink:#8A2917;
+ --amb:#835908; --ambbg:#FCF3DE; --ambln:#DCBF7D; --ambink:#6B4805;
+ --org:#B4541A; --orgbg:#FBEDE1; --orgln:#E0B48E; --orgink:#99440F;
+ --grn:#12594C; --grnbg:#E1F0EB; --grnln:#90C3B6; --grnink:#0C473C;
+ --dot:rgba(20,40,55,.13);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0B1115; --card:#121A20; --card2:#17222A; --card3:#1C2932;
+ --line:#273640; --line2:#3F5260; --rule:#536773;
+ --ink:#E7EEF1; --ink2:#A0B1B9; --ink3:#78898F;
+ --red:#E97B5D; --redbg:#2A1611; --redln:#5D3021; --redink:#F09B81;
+ --amb:#DBA52C; --ambbg:#231B0A; --ambln:#594414; --ambink:#E8BC58;
+ --org:#EC8E4C; --orgbg:#2B1A0C; --orgln:#603C1A; --orgink:#F2A871;
+ --grn:#4EBDA2; --grnbg:#0C231F; --grnln:#234F45; --grnink:#71CFB7;
+ --dot:rgba(190,215,230,.14);
+}}
+:root[data-theme="dark"]{
+ --bg:#0B1115; --card:#121A20; --card2:#17222A; --card3:#1C2932;
+ --line:#273640; --line2:#3F5260; --rule:#536773;
+ --ink:#E7EEF1; --ink2:#A0B1B9; --ink3:#78898F;
+ --red:#E97B5D; --redbg:#2A1611; --redln:#5D3021; --redink:#F09B81;
+ --amb:#DBA52C; --ambbg:#231B0A; --ambln:#594414; --ambink:#E8BC58;
+ --org:#EC8E4C; --orgbg:#2B1A0C; --orgln:#603C1A; --orgink:#F2A871;
+ --grn:#4EBDA2; --grnbg:#0C231F; --grnln:#234F45; --grnink:#71CFB7;
+ --dot:rgba(190,215,230,.14);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;
+ font-size:14px;line-height:1.42;-webkit-font-smoothing:antialiased;overflow-x:auto}
+.sheet{width:1728px;margin:0 auto;padding:26px 54px 22px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+.top{position:relative;padding-bottom:13px;border-bottom:2.5px solid var(--ink);margin-bottom:16px;text-align:center}
+.top::before{content:"";position:absolute;inset:-20px -30px 8px -30px;z-index:0;
+ background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:20px 20px;
+ -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 88%);
+ mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 88%)}
+.top>*{position:relative;z-index:1}
+.kick{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.17em;
+ text-transform:uppercase;color:var(--ink3);margin:0 0 7px}
+h1{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 118;font-weight:800;font-size:54px;
+ line-height:1;letter-spacing:-.021em;margin:0 0 7px}
+.sub{font-size:17.5px;color:var(--ink2);margin:0}
+
+.row{display:grid;grid-template-columns:100px 1512px;gap:0 12px;align-items:stretch}
+.rl{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.13em;
+ text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;line-height:1.35}
+.cells{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
+.bandrow{display:grid;grid-template-columns:100px 1512px;gap:0 12px}
+.bandrow .band{display:block}
+
+/* ---- attack block : quantum computing, then its two layers ---- */
+.qc{grid-column:span 9;border:1.6px solid var(--rule);background:var(--card2);padding:12px 15px 14px;
+ display:flex;flex-direction:column;gap:10px}
+.qch{display:flex;align-items:baseline;gap:12px}
+.qch b{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 112;font-weight:700;font-size:17px;color:var(--ink)}
+.qch span{font-size:13px;color:var(--ink2)}
+.algos{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.algo{background:var(--card);border:1px solid var(--line2);padding:9px 12px}
+.algo b{display:block;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 108;
+ font-weight:700;font-size:14.5px;color:var(--ink)}
+.algo span{display:block;font-size:12.2px;color:var(--ink2);line-height:1.4;margin-top:2px}
+.algo em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink3);
+ display:block;margin-top:4px;letter-spacing:.05em}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ly{padding:9px 12px;border:1px solid var(--line2);background:var(--card)}
+
+.ly h5{margin:0 0 3px;font-family:"IBM Plex Mono",monospace;font-size:9.6px;font-weight:600;
+ letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.ly b{display:block;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 108;
+ font-weight:700;font-size:14px;color:var(--ink);margin-bottom:2px}
+.ly p{margin:0;font-size:12.2px;color:var(--ink2);line-height:1.4}
+.ly p i{font-style:normal;font-weight:600;color:var(--ink)}
+
+/* ---- box rows ---- */
+.bx{border:1px solid var(--line2);background:var(--card2);padding:8px 10px;display:flex;
+ flex-direction:column;justify-content:center;gap:2px;text-align:center}
+.bx .n{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 106;font-weight:700;
+ font-size:13px;color:var(--ink);line-height:1.18}
+.bx .p{font-family:"IBM Plex Mono",monospace;font-size:9.8px;color:var(--ink3);line-height:1.3}
+.math{background:var(--card3)}
+.sch{background:var(--card)}
+.sch.r{border-color:var(--redln);border-top:2.5px solid var(--red)}
+.sch.a{border-color:var(--ambln);border-top:2.5px solid var(--amb)}
+.sch.g{border-color:var(--grnln);border-top:2.5px solid var(--grn)}
+.ticks{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;height:15px}
+.ticks i{display:block;justify-self:center;width:0;border-left:1.1px solid var(--line2);height:15px}
+
+/* ---- application cards ---- */
+.app{background:var(--card);text-align:left;padding:9px 10px;gap:0;justify-content:flex-start}
+.app.r{border-color:var(--redln)} .app.a{border-color:var(--ambln)} .app.g{border-color:var(--grnln)}
+.apph{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.ic{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;
+ stroke-linecap:round;stroke-linejoin:round}
+.app.r .ic{color:var(--redink)} .app.g .ic{color:var(--grnink)} .app.a .ic{color:var(--ambink)}
+.apph .n{font-size:12.4px;text-align:left;line-height:1.15}
+.app ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.app li{font-size:10.9px;color:var(--ink2);line-height:1.32;padding-left:8px;position:relative}
+.app li::before{content:"";position:absolute;left:0;top:6px;width:3px;height:3px;background:var(--line2)}
+.app li b{color:var(--ink);font-weight:600}
+.app li.q{font-family:"IBM Plex Mono",monospace;font-size:9.6px;color:var(--ink3);letter-spacing:.02em}
+
+/* ---- security outlook ---- */
+.out{border:1.6px solid;padding:10px 12px 11px;display:flex;flex-direction:column;gap:6px}
+.out.r{background:var(--redbg);border-color:var(--red)}
+.out.a{background:var(--ambbg);border-color:var(--amb)}
+.out.g{background:var(--grnbg);border-color:var(--grn)}
+.out h3{margin:0;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 108;font-weight:700;
+ font-size:14px;line-height:1.18;display:flex;align-items:center;gap:6px}
+.out.r h3{color:var(--redink)} .out.a h3{color:var(--ambink)} .out.g h3{color:var(--grnink)}
+.cite{display:flex;gap:7px;align-items:flex-start;font-size:11.1px;line-height:1.38;color:var(--ink2)}
+.out.n1 .cite{flex-direction:column;gap:2px}
+.cite>b:first-child{flex:none;font-family:"IBM Plex Mono",monospace;font-size:9px;font-weight:600;
+ letter-spacing:.08em;text-transform:uppercase;padding:2px 5px;border:1px solid var(--rule);
+ border-radius:2px;background:var(--card);color:var(--ink);margin-top:1px;white-space:nowrap}
+.cite span b{font-weight:600;color:var(--ink)}
+
+/* ---- migration table ---- */
+.sec2{margin-top:20px;padding-top:16px;border-top:2.5px solid var(--ink)}
+.h2{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 114;font-weight:700;font-size:23px;
+ margin:0 0 2px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.h2 .ic{width:20px;height:20px;color:var(--ink)}
+.sub2{font-size:13.5px;color:var(--ink2);margin:0 0 11px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line)}
+th{font-family:"IBM Plex Mono",monospace;font-size:9.6px;font-weight:600;letter-spacing:.13em;
+ text-transform:uppercase;color:var(--ink3);text-align:left;padding:9px 13px;background:var(--card2);
+ border-bottom:1.5px solid var(--rule);white-space:nowrap}
+td{padding:9px 13px;border-bottom:1px solid var(--line);font-size:12.3px;line-height:1.4;
+ color:var(--ink2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink);font-weight:600}
+td .mono{font-size:11.6px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-family:"IBM Plex Mono",monospace;font-size:9.2px;
+ font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border:1px solid;border-radius:2px}
+.t-r{color:var(--redink);background:var(--redbg);border-color:var(--redln)}
+.t-a{color:var(--ambink);background:var(--ambbg);border-color:var(--ambln)}
+.t-g{color:var(--grnink);background:var(--grnbg);border-color:var(--grnln)}
+
+/* ---- foot ---- */
+.foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);display:grid;
+ grid-template-columns:1fr 260px;gap:30px;align-items:start}
+.lgbox{border:1px solid var(--line);background:var(--card);padding:10px 14px}
+.lgt{font-family:"IBM Plex Mono",monospace;font-size:9.6px;font-weight:600;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--ink3);margin-bottom:7px}
+.lg{display:flex;flex-wrap:wrap;gap:7px 20px}
+.lgi{display:flex;align-items:center;gap:7px;font-size:11.4px;color:var(--ink2)}
+.sw{width:17px;height:12px;border:1.3px solid;flex:none}
+.sw.r{background:var(--redbg);border-color:var(--red)}
+.sw.a{background:var(--ambbg);border-color:var(--amb)}
+.sw.g{background:var(--grnbg);border-color:var(--grn)}
+.srcs{font-size:11px;color:var(--ink3);line-height:1.55;margin-top:9px}
+.srcs b{color:var(--ink2);font-weight:600}
+.sig{text-align:right}
+.handle{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 112;font-weight:700;font-size:19px;
+ color:var(--ink);display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.aff{font-size:11.6px;color:var(--ink3);margin-top:3px;letter-spacing:.02em}
+
+/* ---- connector bands ---- */
+.band .ln{fill:none}
+.ln-q{stroke:var(--rule);stroke-width:1.7}      .hd-q{fill:var(--rule)}
+.ln-key{stroke:var(--ink2);stroke-width:1.9}    .hd-key{fill:var(--ink2)}
+.ln-dep{stroke:var(--line2);stroke-width:1.3}   .hd-dep{fill:var(--line2)}
+.ln-ai{stroke:var(--rule);stroke-width:1.5;stroke-dasharray:5 4} .hd-ai{fill:var(--rule)}
+.band .lb{font-family:"IBM Plex Mono",monospace;font-size:9.5px;font-weight:600;letter-spacing:.05em;
+ fill:var(--ink3);paint-order:stroke;stroke:var(--bg);stroke-width:3.4px;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- arrow band with the AI note sitting between the two fans ---- */
+.abwrap{position:relative;width:1512px;height:176px}
+.abwrap svg{position:absolute;left:0;top:0}
+.ainote{position:absolute;left:430px;top:8px;width:578px;
+ border:1.6px dashed var(--rule);background:var(--card);padding:9px 13px 10px}
+.ainote h5{margin:0 0 3px;font-family:"IBM Plex Mono",monospace;font-size:9.4px;font-weight:600;
+ letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.ainote b.t{display:block;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 108;
+ font-weight:700;font-size:13.5px;color:var(--ink);margin-bottom:3px}
+.ainote p{margin:0;font-size:11.4px;color:var(--ink2);line-height:1.38}
+.ainote p i{font-style:normal;font-weight:600;color:var(--ink)}
+
+/* ---- brand logos ---- */
+.bic{flex:none;display:block}
+
+/* ---- risk colouring on the math + scheme rows ---- */
+.bx.k-r{background:var(--redbg);border-color:var(--red)}
+.bx.k-o{background:var(--orgbg);border-color:var(--org)}
+.bx.k-a{background:var(--ambbg);border-color:var(--amb)}
+.bx.k-g{background:var(--grnbg);border-color:var(--grn)}
+.sch.k-o{border-top:3px solid var(--org)} .sch.k-a{border-top:3px solid var(--amb)}
+.sch.k-g{border-top:3px solid var(--grn)} .sch.k-r{border-top:3px solid var(--red)}
+.bx.k-o .n{color:var(--orgink)} .bx.k-a .n{color:var(--ambink)} .bx.k-g .n{color:var(--grnink)}
+
+/* ---- legend block, sits above the migration plan ---- */
+.lgwrap{margin-top:18px;border:1px solid var(--line);background:var(--card);padding:12px 16px 13px}
+.lgt{font-family:"IBM Plex Mono",monospace;font-size:9.6px;font-weight:600;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--ink3);margin-bottom:9px}
+.lgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 22px}
+.lgi{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;color:var(--ink2);line-height:1.38}
+.lgi .sw{width:16px;height:16px;border:1.5px solid;flex:none;margin-top:1px}
+.lgi b{display:block;color:var(--ink);font-weight:600;font-size:11.8px;margin-bottom:1px}
+.sw.r{background:var(--redbg);border-color:var(--red)}
+.sw.o{background:var(--orgbg);border-color:var(--org)}
+.sw.a{background:var(--ambbg);border-color:var(--amb)}
+.sw.g{background:var(--grnbg);border-color:var(--grn)}
+.lgi.none b{color:var(--redink)}
+
+/* ---- migration table: plain coloured text, no chips ---- */
+.mg-g{color:var(--grnink);font-weight:600}
+.mg-a{color:var(--ambink);font-weight:600}
+.mg-o{color:var(--orgink);font-weight:600}
+</style>
+<div class="sheet">
+<div class="top">
+<p class="kick">Updated 3 December 2026 &#183; every claim labelled with its source</p>
+<h1>The Cryptography Update Map</h1>
+<p class="sub">Which schemes the latest attacks actually reach &mdash; mathematical foundations, real-world applications, quantum threats and migration paths.</p>
+</div>
+<div class="row"><div class="rl">Attacks &amp;<br>algorithmic<br>advances</div><div class="cells">
+<div class="qc">
+<div class="qch"><b>Quantum computing</b><span>Two published algorithms. Neither has ever been the missing piece &mdash; the missing piece has always been a machine large enough to run them.</span></div>
+<div class="algos"><div class="algo"><b>Shor&#8217;s algorithm</b><span>Solves integer factoring and discrete logarithm in polynomial time. Published 1994.</span><em>&#8594; breaks RSA, ECDSA, Schnorr, BLS, EdDSA</em></div><div class="algo"><b>Grover&#8217;s algorithm</b><span>Quadratic speedup for brute-force search. Reduces security from 2&#8319; to 2&#8319;&#7433;&#178;.</span><em>&#8594; weakens symmetric keys and hashes, breaks nothing</em></div></div>
+</div>
+</div></div>
+<div class="bandrow"><div></div><div class="abwrap">
+<svg class="band" width="1512" height="176" viewBox="0 0 1512 176" aria-hidden="true"><defs>
+<marker id="m-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="hd hd-q"/></marker>
+<marker id="m-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="hd hd-ai"/></marker>
+</defs>
+<path d="M 80.4 0 L 80.4 172" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 382.7 0 L 382.7 172" class="ln ln-q" marker-end="url(#m-q)"/>
+<text x="96.4" y="34" class="lb" text-anchor="start">Shor attacks</text>
+<path d="M 1093.8 0 L 1093.8 172" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 1093.8 0 L 1093.8 16 L 1262.7 16 L 1262.7 172" class="ln ln-q" marker-end="url(#m-q)"/>
+<path d="M 1093.8 0 L 1093.8 16 L 1431.6 16 L 1431.6 172" class="ln ln-q" marker-end="url(#m-q)"/>
+<text x="1109.8" y="36" class="lb" text-anchor="start">Grover weakens</text>
+<path d="M 622.7 137 L 622.7 172" class="ln ln-ai" marker-end="url(#m-ai)"/>
+<path d="M 924.9 137 L 924.9 172" class="ln ln-ai" marker-end="url(#m-ai)"/>
+</svg>
+<div class="ainote"><h5>The variable that changed &#183; 2026</h5><b class="t">AI-assisted algorithm discovery</b><p>Every attack above was filed under &#8220;needs a quantum computer.&#8221; <i>With machine-assisted discovery, one may no longer be required.</i> Classical results now exist for <i>both</i> elliptic curves and lattices &mdash; machine-found, Lean-verified. All are asymptotic; by their own authors&#8217; accounts, none reaches a parameter set anyone uses.</p></div>
+</div></div>
+<div class="row"><div class="rl">Math problem<br>(hardness<br>assumption)</div><div class="cells">
+<div class="bx math k-a" style="grid-column:span 1"><span class="n">Integer factoring</span><span class="p">N = p &#215; q</span></div>
+<div class="bx math k-o" style="grid-column:span 4"><span class="n">Elliptic-curve discrete logarithm</span><span class="p">find d from Q = d&#183;G</span></div>
+<div class="bx math k-a" style="grid-column:span 1"><span class="n">Lattice problems</span><span class="p">Module-LWE &#183; NTRU</span></div>
+<div class="bx math k-g" style="grid-column:span 1"><span class="n">Hash-based construction</span><span class="p">security rests on the hash alone</span></div>
+<div class="bx math k-g" style="grid-column:span 1"><span class="n">Symmetric key search</span><span class="p">brute force over the key space</span></div>
+<div class="bx math k-g" style="grid-column:span 1"><span class="n">Hash function strength</span><span class="p">preimage &#183; collision</span></div>
+</div></div>
+<div class="row"><div></div><div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="row"><div class="rl">Cryptographic<br>scheme</div><div class="cells">
+<div class="bx sch k-a"><span class="n">RSA</span><span class="p">RSA-2048 &#183; 3072</span></div>
+<div class="bx sch k-o"><span class="n">ECDSA</span><span class="p">secp256k1 &#183; P-256</span></div>
+<div class="bx sch k-o"><span class="n">Schnorr</span><span class="p">secp256k1 &#183; BIP 340</span></div>
+<div class="bx sch k-o"><span class="n">BLS</span><span class="p">BLS12-381 &#183; KZG</span></div>
+<div class="bx sch k-o"><span class="n">EdDSA</span><span class="p">Ed25519 &#183; X25519</span></div>
+<div class="bx sch k-a"><span class="n">ML-KEM &#183; ML-DSA</span><span class="p">FIPS 203 &#183; 204</span></div>
+<div class="bx sch k-g"><span class="n">SLH-DSA &#183; XMSS</span><span class="p">FIPS 205 &#183; SP 800-208</span></div>
+<div class="bx sch k-g"><span class="n">AES</span><span class="p">AES-128 &#183; 256</span></div>
+<div class="bx sch k-g"><span class="n">SHA-2 &#183; SHA-3</span><span class="p">SHA-256 &#183; Keccak</span></div>
+</div></div>
+<div class="bandrow"><div></div><svg class="band" width="1512" height="54" viewBox="0 0 1512 54" aria-hidden="true"><defs>
+<marker id="b2-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="hd hd-q"/></marker>
+<marker id="b2-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="hd hd-ai"/></marker>
+<marker id="b2-dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="hd hd-dep"/></marker>
+<marker id="b2-key" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="hd hd-key"/></marker>
+</defs>
+<path d="M 80.4 0 L 80.4 0 L 48.4 0 L 48.4 50" class="ln ln-dep" marker-end="url(#b2-dep)"/>
+<path d="M 249.3 0 L 249.3 22 L 112.4 22 L 112.4 50" class="ln ln-key" marker-end="url(#b2-key)"/>
+<path d="M 249.3 0 L 249.3 50" class="ln ln-key" marker-end="url(#b2-key)"/>
+<path d="M 249.3 0 L 249.3 22 L 390.2 22 L 390.2 50" class="ln ln-key" marker-end="url(#b2-key)"/>
+<path d="M 418.2 0 L 418.2 0 L 446.2 0 L 446.2 50" class="ln ln-dep" marker-end="url(#b2-dep)"/>
+<path d="M 587.1 0 L 587.1 50" class="ln ln-dep" marker-end="url(#b2-dep)"/>
+<path d="M 756.0 0 L 756.0 50" class="ln ln-dep" marker-end="url(#b2-dep)"/>
+<path d="M 924.9 0 L 924.9 50" class="ln ln-dep" marker-end="url(#b2-dep)"/>
+<path d="M 1093.8 0 L 1093.8 50" class="ln ln-dep" marker-end="url(#b2-dep)"/>
+<path d="M 1262.7 0 L 1262.7 50" class="ln ln-dep" marker-end="url(#b2-dep)"/>
+<path d="M 1431.6 0 L 1431.6 50" class="ln ln-dep" marker-end="url(#b2-dep)"/>
+<text x="153.3" y="10" class="lb" text-anchor="middle">ECDSA alone carries three</text>
+</svg></div>
+<div class="row"><div class="rl">Real-world<br>use cases</div><div class="cells">
+<div class="bx app r"><div class="apph"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 8h20z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M2.5 21h19"/></svg><span class="n">Banks &amp; the web</span></div><ul><li><b>TLS / HTTPS certificates</b></li><li>PKI, VPN, code signing</li><li><b>RSA</b> or <b>ECDSA</b></li><li><span class='q'>every HTTPS session</span></li></ul></div>
+<div class="bx app r"><div class="apph"><svg class="bic" viewBox="0 0 256 417" width="17" height="17" aria-hidden="true"><polygon fill="#627EEA" points="127.9611 0 125.1661 9.5 125.1661 285.168 127.9611 287.958 255.9231 212.32"/><polygon fill="#8A9FF0" points="127.962 0 0 212.32 127.962 287.959 127.962 154.158"/><polygon fill="#627EEA" points="127.9611 312.1866 126.3861 314.1066 126.3861 412.3056 127.9611 416.9066 255.9991 236.5866"/><polygon fill="#8A9FF0" points="127.962 416.9052 127.962 312.1852 0 236.5852"/><polygon fill="#455FC4" points="127.9611 287.9577 255.9211 212.3207 127.9611 154.1587"/><polygon fill="#627EEA" points="0.0009 212.3208 127.9609 287.9578 127.9609 154.1588"/></svg><span class="n">Ethereum accounts</span></div><ul><li><b>Wallet &amp; transaction signatures</b></li><li>EOAs (ECDSA, secp256k1)</li><li><span class='q'>every account that has sent</span></li></ul></div>
+<div class="bx app r"><div class="apph"><svg class="bic" viewBox="0 0 64 64" width="17" height="17" aria-hidden="true"><path fill="#f7931a" d="m63.033,39.744c-4.274,17.143-21.637,27.576-38.782,23.301-17.138-4.274-27.571-21.638-23.295-38.78,4.272-17.145,21.635-27.579,38.775-23.305,17.144,4.274,27.576,21.64,23.302,38.784z"/><path fill="#FFF" d="m46.103,27.444c0.637-4.258-2.605-6.547-7.038-8.074l1.438-5.768-3.511-0.875-1.4,5.616c-0.923-0.23-1.871-0.447-2.813-0.662l1.41-5.653-3.509-0.875-1.439,5.766c-0.764-0.174-1.514-0.346-2.242-0.527l0.004-0.018-4.842-1.209-0.934,3.75s2.605,0.597,2.55,0.634c1.422,0.355,1.679,1.296,1.636,2.042l-1.638,6.571c0.098,0.025,0.225,0.061,0.365,0.117-0.117-0.029-0.242-0.061-0.371-0.092l-2.296,9.205c-0.174,0.432-0.615,1.08-1.609,0.834,0.035,0.051-2.552-0.637-2.552-0.637l-1.743,4.019,4.569,1.139c0.85,0.213,1.683,0.436,2.503,0.646l-1.453,5.834,3.507,0.875,1.439-5.772c0.958,0.26,1.888,0.5,2.798,0.726l-1.434,5.745,3.511,0.875,1.453-5.823c5.987,1.133,10.489,0.676,12.384-4.739,1.527-4.36-0.076-6.875-3.226-8.515,2.294-0.529,4.022-2.038,4.483-5.155zm-8.022,11.249c-1.085,4.36-8.426,2.003-10.806,1.412l1.928-7.729c2.38,0.594,10.012,1.77,8.878,6.317zm1.086-11.312c-0.99,3.966-7.1,1.951-9.082,1.457l1.748-7.01c1.982,0.494,8.365,1.416,7.334,5.553z"/></svg><span class="n">Bitcoin</span></div><ul><li><b>Wallet &amp; transaction signatures</b></li><li>ECDSA (legacy) or Schnorr (Taproot)</li><li><span class='q'>~7.1M BTC behind exposed keys</span></li></ul></div>
+<div class="bx app r"><div class="apph"><svg class="bic" viewBox="0 0 256 417" width="17" height="17" aria-hidden="true"><polygon fill="#627EEA" points="127.9611 0 125.1661 9.5 125.1661 285.168 127.9611 287.958 255.9231 212.32"/><polygon fill="#8A9FF0" points="127.962 0 0 212.32 127.962 287.959 127.962 154.158"/><polygon fill="#627EEA" points="127.9611 312.1866 126.3861 314.1066 126.3861 412.3056 127.9611 416.9066 255.9991 236.5866"/><polygon fill="#8A9FF0" points="127.962 416.9052 127.962 312.1852 0 236.5852"/><polygon fill="#455FC4" points="127.9611 287.9577 255.9211 212.3207 127.9611 154.1587"/><polygon fill="#627EEA" points="0.0009 212.3208 127.9609 287.9578 127.9609 154.1588"/></svg><span class="n">Ethereum validators</span></div><ul><li><b>Consensus signatures</b></li><li>Aggregation, blobs, ZK rollups</li><li><span class='q'>BLS12-381 order is 255 bits</span></li></ul></div>
+<div class="bx app r"><div class="apph"><svg class="bic" viewBox="0 0 398 312" width="17" height="17" aria-hidden="true"><linearGradient id="solg" x1="360.9" y1="-37.5" x2="141.2" y2="383.3" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient><path fill="url(#solg)" d="M64.6 237.9c2.4-2.4 5.7-3.8 9.2-3.8h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1l62.7-62.7z"/><path fill="url(#solg)" d="M64.6 3.8C67.1 1.4 70.4 0 73.8 0h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1L64.6 3.8z"/><path fill="url(#solg)" d="M333.1 120.1c-2.4-2.4-5.7-3.8-9.2-3.8H6.5c-5.8 0-8.7 7-4.6 11.1l62.7 62.7c2.4 2.4 5.7 3.8 9.2 3.8h317.4c5.8 0 8.7-7 4.6-11.1l-62.7-62.6z"/></svg><span class="n">Solana &#183; Sui &#183; NEAR</span></div><ul><li><b>Wallet &amp; transaction signatures</b></li><li>Consensus (Ed25519)</li><li><span class='q'>public keys exposed by default</span></li></ul></div>
+<div class="bx app g"><div class="apph"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.6" cy="8.2" r="3.6"/><path d="M10.2 10.8 20 20.6M16.6 17.2l-2.2 2.2M18.8 19.4l-1.8 1.8"/></svg><span class="n">Key exchange &amp; signatures</span></div><ul><li><b>Next-gen TLS, VPN, messaging</b></li><li>Hybrid X25519+ML-KEM-768 today</li><li><span class='q'>&gt;65% of Cloudflare human traffic</span></li></ul></div>
+<div class="bx app g"><div class="apph"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3.2v3.6M14.6 3.2v3.6M10 17.2v3.6M14.6 17.2v3.6M3.2 10h3.6M3.2 14.6h3.6M17.2 10h3.6M17.2 14.6h3.6"/></svg><span class="n">High-assurance signatures</span></div><ul><li><b>Firmware &amp; software signing</b></li><li>Hardware roots of trust</li><li>Ethereum leanXMSS / leanVM roadmap</li></ul></div>
+<div class="bx app g"><div class="apph"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.4" y="10" width="15.2" height="11" rx="1.4"/><path d="M7.6 10V6.9a4.4 4.4 0 0 1 8.8 0V10"/></svg><span class="n">Bulk encryption</span></div><ul><li><b>Data at rest and in transit</b></li><li>Banks, web, cloud</li><li><span class='q'>used everywhere</span></li></ul></div>
+<div class="bx app g"><div class="apph"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4v4.2M5.6 11.6v3M18.4 11.6v3M5.6 11.6h12.8M12 7.6v4"/><rect x="9.8" y="1.6" width="4.4" height="3.4" rx=".6"/><rect x="3" y="14.8" width="5.2" height="3.6" rx=".6"/><rect x="15.8" y="14.8" width="5.2" height="3.6" rx=".6"/></svg><span class="n">Integrity &amp; commitments</span></div><ul><li><b>Proof of work</b> (Bitcoin)</li><li>Addresses (Ethereum), Merkle trees</li><li><span class='q'>untouched by all of this</span></li></ul></div>
+</div></div>
+<div class="lgwrap"><div class="lgt">Legend &#183; colour on the math problem and scheme rows</div><div class="lgrid">
+<div class="lgi none"><i class="sw r"></i><span><b>Confirmed practical break &mdash; none</b>No scheme on this map has one. Nothing deployed has been broken.</span></div>
+<div class="lgi"><i class="sw o"></i><span><b>Undisclosed claim may threaten it</b>Named in the NSA&#8217;s December inventory list, citing discoveries that have not been published. Cannot be independently checked.</span></div>
+<div class="lgi"><i class="sw a"></i><span><b>Published result, evaluated, no practical effect</b>A real advance exists and has been reviewed, but does not reach any deployed parameter set.</span></div>
+<div class="lgi"><i class="sw g"></i><span><b>No known threat</b>Beyond Grover&#8217;s square root, which doubling key and output sizes already answers.</span></div>
+</div></div>
+<div class="sec2">
+<h2 class="h2"><svg class="bic" viewBox="0 0 256 417" width="21" height="21" aria-hidden="true"><polygon fill="#627EEA" points="127.9611 0 125.1661 9.5 125.1661 285.168 127.9611 287.958 255.9231 212.32"/><polygon fill="#8A9FF0" points="127.962 0 0 212.32 127.962 287.959 127.962 154.158"/><polygon fill="#627EEA" points="127.9611 312.1866 126.3861 314.1066 126.3861 412.3056 127.9611 416.9066 255.9991 236.5866"/><polygon fill="#8A9FF0" points="127.962 416.9052 127.962 312.1852 0 236.5852"/><polygon fill="#455FC4" points="127.9611 287.9577 255.9211 212.3207 127.9611 154.1587"/><polygon fill="#627EEA" points="0.0009 212.3208 127.9609 287.9578 127.9609 154.1588"/></svg>Ethereum migration plan</h2>
+<p class="sub2">The four parts of Ethereum that Shor breaks, and what replaces each. Selected proposals and research directions, not guarantees &mdash; no chain signs consensus with a post-quantum scheme on mainnet yet.</p>
+<table><thead><tr><th style="width:15%">Ethereum component</th><th style="width:13%">Current scheme</th><th style="width:30%">Migration candidate</th><th style="width:16%">Math basis of migration</th><th>Status</th></tr></thead><tbody>
+<tr><td><b>Validator consensus</b><div class="mono" style="font-size:9.8px;color:var(--ink3);margin-top:3px">~2029 target</div></td><td class="mono">BLS (BLS12-381)</td><td><b>leanXMSS</b> + <b>leanVM</b> aggregation &mdash; an XMSS-family hash signature, aggregated recursively in a zkVM.</td><td class="mg-g">Hash-based (stateful)</td><td class="mg-g">Relatively safe &mdash; not affected by the lattice findings</td></tr>
+<tr><td><b>Blob / data commitments</b><div class="mono" style="font-size:9.8px;color:var(--ink3);margin-top:3px">Research</div></td><td class="mono">KZG (pairing-based)</td><td>STARK (hash) or lattice commitments. Open problem &mdash; hash commitments lack the linearity 2D sampling needs.</td><td class="mg-a">Hash-based or lattice</td><td class="mg-a">Hash option safer; lattice option still under review</td></tr>
+<tr><td><b>User accounts</b><div class="mono" style="font-size:9.8px;color:var(--ink3);margin-top:3px">Draft &#183; Hegot&aacute; 2027</div></td><td class="mono">ECDSA (secp256k1)</td><td>PQC via <b>EIP-8141</b> + precompiles (ML-DSA, SLH-DSA, FN-DSA). Mechanism: <b>EIP-7932</b> registry, <b>EIP-8051</b>.</td><td class="mg-a">Lattice or hash-based</td><td class="mg-a">Depends on the scheme chosen</td></tr>
+<tr><td><b>ZK rollups / proofs</b><div class="mono" style="font-size:9.8px;color:var(--ink3);margin-top:3px">Partly shipped</div></td><td class="mono">Pairing-based SNARKs</td><td>Hash-based proofs (e.g. STARKs). Already in use, but only Starknet verifies on L1 without a pairing wrapper.</td><td class="mg-g">Hash-based</td><td class="mg-g">Relatively safe &mdash; not affected by the lattice findings</td></tr>
+</tbody></table></div>
+<div class="foot"><div>
+<p class="srcs"><b>Sources:</b> NSA press release and advisory, <i>Immediate Actions to Push Toward Post-Quantum</i> (2 Dec 2026) &#183; ONCD / NSA / CISA joint statement &#183; Cryptography Incident Review Group assessment (30 Nov 2026) &#183; Anthropic lattice papers and Lean proofs (1 Dec 2026) &#183; eight-company joint statement (3 Dec 2026) &#183; Kaarelson, <i>A Fast Algorithm for Elliptic-Curve Discrete Logarithms</i> &#183; Liu, Zhang &amp; Ren, ePrint 2026/3020 &#183; Valsorda, <i>What to Make of the NSA Advisory</i> &#183; Kobeissi, symbolic.software &#183; Brett Falk, <i>Post-Quantum Blockchains</i> (University of Pennsylvania) &#183; ethereum.org/roadmap/security &#183; NIST FIPS 203&#8211;205, SP 800-208, IR 8547.</p>
+</div>
+<div class="sig"><div class="handle"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.2h3.7l-8 9.1 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9ZM17.6 20.5h2L6.5 3.2H4.3Z"/></svg>@sui414</div><div class="aff">(Pantera Capital Research)</div></div>
+</div>
+</div>
